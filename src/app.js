@@ -1,15 +1,12 @@
 import express from "express";
-import indexRouter from "./routes/indexRouter.js";
-import connectPgSimple from "connect-pg-simple";
-import session from "express-session";
-import pool from "./db/pool.js";
+import index from "./routes/index.js";
 import path from "node:path";
-
+import bodyParser from "body-parser";
 const app = express();
 
-app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 
-app.use("/", indexRouter);
+app.use("/", index.session);
 
 app.listen(process.env.PORT, (error) => {
   if (error) {
