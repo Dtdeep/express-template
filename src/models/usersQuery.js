@@ -16,3 +16,13 @@ export const createUser = (email, phashword) => {
   });
   return createdUser;
 };
+
+export const findUserByEmail = (email) => {
+  const user = prisma.user.findUnique({
+    where: {
+      email,
+    },
+  });
+
+  return user;
+};
