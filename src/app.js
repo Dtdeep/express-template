@@ -2,8 +2,10 @@ import express from "express";
 import index from "./routes/index.js";
 import path from "node:path";
 import bodyParser from "body-parser";
+import passport from "passport";
+import jwtStrategy from "./config/passport.js";
 const app = express();
-
+passport.use(jwtStrategy);
 app.use(bodyParser.json());
 
 app.use("/", index.session);
