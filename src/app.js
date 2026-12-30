@@ -3,11 +3,12 @@ import index from "./routes/index.js";
 import path from "node:path";
 import bodyParser from "body-parser";
 import passport from "passport";
-import jwtStrategy from "./config/passport.js";
+import configurePassport from "./config/passport.js";
 const app = express();
-passport.use(jwtStrategy);
 app.use(bodyParser.json());
+app.use(passport.initialize());
 
+configurePassport(passport);
 app.use("/", index.session);
 
 app.use((error, req, res, next) => {
@@ -15,7 +16,9 @@ app.use((error, req, res, next) => {
     res.status(500).json({
       success: false,
       message: "Something went wrong",
+      error,
     });
+    console.log(error);
   }
 });
 app.listen(process.env.PORT, (error) => {

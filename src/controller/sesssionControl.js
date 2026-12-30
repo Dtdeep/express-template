@@ -40,3 +40,7 @@ export const postSignUp = async (req, res) => {
     expiresIn: jwtToken.expires,
   });
 };
+
+export const getProtected = (req, res) => {
+  res.status(200).json({ success: true, message: "You are authorized" });
+};
